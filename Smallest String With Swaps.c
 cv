@@ -1,0 +1,66 @@
+
+int find(int parent[], int x) {
+    if (parent[x] != x)
+        parent[x] = find(parent, parent[x]);
+    return parent[x];
+}
+
+void unite(int parent[], int rank[], int a, int b) {
+    int x = find(parent, a);
+    int y = find(parent, b);
+
+    if (x == y) return;
+
+    if (rank[x] < rank[y])
+        parent[x] = y;
+    else if (rank[x] > rank[y])
+        parent[y] = x;
+    else {
+        parent[y] = x;
+        rank[x]++;
+    }
+}
+
+char* smallestStringWithSwaps(char* s, int** pairs,
+                              int pairsSize, int* pairsColSize) {
+    int n = strlen(s);
+
+    int parent[n];
+    int rank[n];
+
+    for (int i = 0; i < n; i++) {
+        parent[i] = i;
+        rank[i] = 0;
+    }
+
+    for (int i = 0; i < pairsSize; i++) {
+        unite(parent, rank, pairs[i][0], pairs[i][1]);
+    }
+
+    int freq[n][26];
+    memset(freq, 0, sizeof(freq));
+
+    for (int i = 0; i < n; i++) {
+        int root = find(parent, i);
+        freq[root][s[i] - 'a']++;
+    }
+
+    for (int i = 0; i < n; i++) {
+        int root = find(parent, i);
+
+        for (int j = 0; j < 26; j++) {
+            if (freq[root][j] > 0) {
+                s[i] = 'a' + j;
+                freq[root][j]--;
+                break;
+            }
+        }
+    }
+
+    return s;
+}
+
+input : s = "dcab"
+pairs = [[0,3],[1,2]]
+
+output:"bacd"
