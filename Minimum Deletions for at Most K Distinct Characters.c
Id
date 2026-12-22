@@ -1,0 +1,33 @@
+
+int minDeletion(char* s, int k) {
+    int freq[26] = {0};
+    int ans = 0;
+
+    for (int i = 0; s[i] != '\0'; i++) {
+        freq[s[i] - 'a']++;
+    }
+
+    for (int i = 0; i < 26; i++) {
+        for (int j = i + 1; j < 26; j++) {
+            if (freq[i] > freq[j]) {
+                int temp = freq[i];
+                freq[i] = freq[j];
+                freq[j] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < 26 - k; i++) {
+        ans += freq[i];
+    }
+
+    return ans;
+}
+
+
+
+Input: s = "yyyzz", k = 1
+
+
+
+output:2
