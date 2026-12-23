@@ -1,0 +1,32 @@
+
+long long appealSum(char* s) {
+    int last[26];
+    int n = strlen(s);
+    long long ans = 0;
+
+    for (int i = 0; i < 26; i++)
+        last[i] = -1;
+
+    for (int i = 0; i < n; i++) {
+        int c = s[i] - 'a';
+        ans += (long long)(i - last[c]) * (n - i);
+        last[c] = i;
+    }
+
+    return ans;
+}
+
+
+
+
+input:Input: s = "abbca"
+Character Index Last position
+a 0 -1
+b 1 -1
+b 2 1
+c 3 -1
+a 4 0
+Output:28
+
+
+
