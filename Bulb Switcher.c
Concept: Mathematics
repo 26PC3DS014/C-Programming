@@ -1,0 +1,17 @@
+#include <math.h>
+
+int bulbSwitch(int n) {
+    return (int)sqrt(n);
+}
+
+
+
+
+Explanation
+Every bulb is toggled according to its factors.
+Normal numbers have factors in pairs → bulb OFF.
+Perfect squares have one unpaired factor → bulb ON.
+Example:
+Input: n = 10
+Perfect squares: 1, 4, 9
+Output: 3
